@@ -1,0 +1,241 @@
+<!--pages/memoryCurve/memoryCurve.wxml-->
+<view class="memory-container">
+  <!-- 头部统计 -->
+  <view class="header-section">
+    <view class="stats-card">
+      <view class="stat-row">
+        <view class="stat-item">
+          <text class="stat-number">{{stats.totalItems}}</text>
+          <text class="stat-label">总项目</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-number {{stats.dueItems > 0 ? 'urgent' : ''}}">{{stats.dueItems}}</text>
+          <text class="stat-label">待复习</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-number">{{stats.masteredItems}}</text>
+          <text class="stat-label">已掌握</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-number">{{stats.todayCompleted}}</text>
+          <text class="stat-label">今日完成</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加新记忆项目 -->
+  <view class="add-section">
+    <view class="add-card">
+      <view class="section-header">
+        <text class="section-title">添加新记忆项目</text>
+        <text class="section-desc">基于艾宾浩斯遗忘曲线智能安排复习</text>
+      </view>
+      <view class="input-group">
+        <input 
+          class="content-input" 
+          placeholder="输入要记忆的内容，如：JavaScript闭包概念..." 
+          value="{{newItemContent}}"
+          bindinput="onContentInput"
+          maxlength="100"
+        />
+        <input 
+          class="desc-input" 
+          placeholder="描述或备注（可选）" 
+          value="{{newItemDesc}}"
+          bindinput="onDescInput"
+          maxlength="50"
+        />
+      </view>
+      <button class="add-btn {{!newItemContent ? 'disabled' : ''}}" bindtap="addMemoryItem" disabled="{{!newItemContent}}">
+        <text class="btn-text">添加到记忆计划</text>
+        <text class="btn-icon">+</text>
+      </button>
+      
+      <!-- 添加成功动画 -->
+      <view class="success-animation {{showAddSuccess ? 'show' : ''}}">
+        <text class="success-text">🎉 添加成功！系统已安排复习计划</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 复习计划 -->
+  <view class="review-section">
+    <view class="section-header">
+      <view class="title-group">
+        <text class="section-title">今日复习计划</text>
+        <text class="section-badge" wx:if="{{dueItems.length > 0}}">{{dueItems.length}}</text>
+      </view>
+      <view class="header-actions">
+        <text class="due-count" wx:if="{{dueItems.length > 0}}">
+          今日待复习: {{dueItems.length}} 项
+        </text>
+        <button class="quick-review-btn" bindtap="quickReviewAll" wx:if="{{dueItems.length > 0}}">
+          一键复习
+        </button>
+      </view>
+    </view>
+
+    <view class="review-list">
+      <block wx:for="{{dueItems}}" wx:key="id">
+        <view class="review-item {{item.priority}}">
+          <view class="item-header">
+            <view class="stage-badge stage-{{item.stage}}">
+              <text class="stage-text">{{item.stageText}}</text>
+            </view>
+            <view class="priority-dot {{item.priority}}"></view>
+          </view>
+          <view class="item-content">
+            <text class="item-text">{{item.content}}</text>
+            <text class="item-desc" wx:if="{{item.desc}}">{{item.desc}}</text>
+            <view class="review-info">
+              <text class="review-time">📅 {{item.nextReviewTime}}</text>
+              <view class="progress-info">
+                <text class="progress-text">掌握度</text>
+                <view class="mini-progress">
+                  <view class="mini-progress-fill" style="width: {{item.progressPercent}}"></view>
+                </view>
+              </view>
+            </view>
+          </view>
+          <view class="action-buttons">
+            <button class="action-btn remember" bindtap="markAsRemembered" data-id="{{item.id}}">
+              <text class="btn-icon">✓</text>
+              <text class="btn-text">记住了</text>
+            </button>
+            <button class="action-btn forget" bindtap="markAsForgotten" data-id="{{item.id}}">
+              <text class="btn-icon">✗</text>
+              <text class="btn-text">忘记了</text>
+            </button>
+          </view>
+        </view>
+      </block>
+      
+      <view class="empty-state" wx:if="{{dueItems.length === 0}}">
+        <view class="empty-icon">🎉</view>
+        <text class="empty-text">太棒了！今天没有需要复习的内容</text>
+        <text class="empty-subtext">继续保持良好的学习节奏</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 所有记忆项目 -->
+  <view class="all-items-section">
+    <view class="section-header">
+      <text class="section-title">所有记忆项目</text>
+      <text class="total-count">共 {{allItems.length}} 项</text>
+    </view>
+
+    <view class="filter-tabs">
+      <view 
+        class="filter-tab {{currentFilter === 'all' ? 'active' : ''}}" 
+        bindtap="changeFilter" 
+        data-filter="all"
+      >
+        <text class="tab-text">全部</text>
+        <text class="tab-badge">{{stats.totalItems}}</text>
+      </view>
+      <view 
+        class="filter-tab {{currentFilter === 'due' ? 'active' : ''}}" 
+        bindtap="changeFilter" 
+        data-filter="due"
+      >
+        <text class="tab-text">待复习</text>
+        <text class="tab-badge">{{stats.dueItems}}</text>
+      </view>
+      <view 
+        class="filter-tab {{currentFilter === 'mastered' ? 'active' : ''}}" 
+        bindtap="changeFilter" 
+        data-filter="mastered"
+      >
+        <text class="tab-text">已掌握</text>
+        <text class="tab-badge">{{stats.masteredItems}}</text>
+      </view>
+    </view>
+
+    <view class="items-list">
+      <block wx:for="{{displayItems}}" wx:key="id">
+        <view class="memory-item {{item.status}}">
+          <view class="item-main">
+            <view class="item-header">
+              <text class="item-content-text">{{item.content}}</text>
+              <view class="item-status-badge {{item.status}}">
+                <text class="status-text">{{item.status === 'mastered' ? '已掌握' : (item.status === 'due' ? '待复习' : '学习中')}}</text>
+              </view>
+            </view>
+            <text class="item-desc-text" wx:if="{{item.desc}}">{{item.desc}}</text>
+            <view class="item-meta">
+              <view class="meta-left">
+                <text class="item-stage">{{item.stageText}}</text>
+                <text class="item-next-review">📅 {{item.nextReviewTime}}</text>
+              </view>
+              <text class="progress-percent">{{item.progressPercent.toFixed(0)}}%</text>
+            </view>
+            <view class="progress-container">
+              <view class="progress-bar">
+                <view class="progress-fill {{item.status}}" style="width: {{item.progressPercent}}"></view>
+              </view>
+              <view class="progress-marks">
+                <text class="progress-mark" wx:for="{{8}}" wx:for-item="i" wx:key="i" data-index="{{i}}">
+                  {{i}}
+                </text>
+              </view>
+            </view>
+          </view>
+          <view class="item-actions">
+            <button class="edit-btn" bindtap="editItem" data-id="{{item.id}}">
+              <text class="action-icon">✎</text>
+              编辑
+            </button>
+            <button class="delete-btn" bindtap="deleteItem" data-id="{{item.id}}">
+              <text class="action-icon">🗑️</text>
+              删除
+            </button>
+          </view>
+        </view>
+      </block>
+
+      <view class="empty-state" wx:if="{{displayItems.length === 0}}">
+        <view class="empty-icon">📚</view>
+        <text class="empty-text">还没有添加任何记忆项目</text>
+        <text class="empty-subtext">开始添加第一个记忆项目吧</text>
+        <button class="empty-action-btn" bindtap="scrollToAdd">立即添加</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 编辑模态框 -->
+  <view class="modal {{showEditModal ? 'show' : ''}}">
+    <view class="modal-backdrop" bindtap="hideEditModal"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">编辑记忆项目</text>
+        <text class="modal-close" bindtap="hideEditModal">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="input-field">
+          <text class="input-label">记忆内容</text>
+          <input 
+            class="modal-input" 
+            placeholder="请输入记忆内容" 
+            value="{{editItemContent}}"
+            bindinput="onEditContentInput"
+          />
+        </view>
+        <view class="input-field">
+          <text class="input-label">描述备注</text>
+          <input 
+            class="modal-input" 
+            placeholder="请输入描述备注" 
+            value="{{editItemDesc}}"
+            bindinput="onEditDescInput"
+          />
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="modal-btn cancel" bindtap="hideEditModal">取消</button>
+        <button class="modal-btn confirm" bindtap="confirmEdit">保存修改</button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,57 @@
+<!--pages/studyGroups/studyGroups.wxml-->
+<view class="container">
+  <!-- 顶部横幅 -->
+  <view class="banner">
+    <view class="banner-content">
+      <text class="banner-title">学习小组</text>
+      <text class="banner-desc">选择感兴趣的小组，与伙伴们共同进步</text>
+    </view>
+    <view class="banner-decoration">👥</view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载小组中...</text>
+  </view>
+
+  <!-- 小组列表 -->
+  <view wx:if="{{!loading}}" class="groups-list">
+    <view wx:if="{{groups.length === 0}}" class="empty-state">
+      <view class="empty-icon">📚</view>
+      <text class="empty-title">暂无学习小组</text>
+      <text class="empty-desc">管理员正在创建更多学习小组</text>
+    </view>
+
+    <view wx:for="{{groups}}" wx:key="id" class="group-card {{item.joined ? 'joined' : ''}}">
+      <view class="card-background"></view>
+      
+      <view class="card-content">
+        <view class="card-header">
+          <view class="group-avatar">
+            <text class="avatar-icon">{{item.icon}}</text>
+          </view>
+          <view class="group-info">
+            <text class="group-name">{{item.name}}</text>
+            <text class="group-desc">{{item.description}}</text>
+          </view>
+          <view class="member-count">
+            <text class="count-icon">👥</text>
+            <text class="count-number">{{item.memberCount}}</text>
+          </view>
+        </view>
+
+        <view class="card-actions">
+          <button 
+            class="action-btn {{item.joined ? 'quit' : 'join'}}" 
+            bindtap="joinGroup" 
+            data-id="{{item.id}}"
+          >
+            <text class="btn-icon">{{item.joined ? '✓' : '+'}}</text>
+            <text class="btn-text">{{item.joined ? '已加入' : '加入小组'}}</text>
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

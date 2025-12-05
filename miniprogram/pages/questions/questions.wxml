@@ -1,0 +1,157 @@
+<!--pages/questions/questions.wxml-->
+<view class="container">
+  <!-- 发布问题卡片 -->
+  <view class="post-card">
+    <view class="card-header">
+      <text class="card-title">发布新问题</text>
+    </view>
+    
+    <view class="input-group">
+      <text class="group-label">发布到</text>
+      <picker 
+        class="group-picker" 
+        range="{{groupPickerRange}}" 
+        value="{{groupPickerValue}}" 
+        bindchange="onGroupPickerChange"
+      >
+        <view class="picker-display">
+          <text class="selected-group">{{selectedGroupName}}</text>
+          <text class="arrow-icon">▼</text>
+        </view>
+      </picker>
+    </view>
+    
+    <view class="input-area">
+      <textarea 
+        class="question-input" 
+        placeholder="在这里输入你的问题，让大家一起帮你解答..." 
+        value="{{newQuestion}}"
+        bindinput="onQuestionInput"
+        maxlength="500"
+        show-confirm-bar="{{false}}"
+      ></textarea>
+      <view class="input-footer">
+        <text class="char-count">{{newQuestion.length}}/500</text>
+        <button class="post-btn" bindtap="postQuestion">发布问题</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 筛选栏 -->
+  <view class="filter-card">
+    <view class="filter-section">
+      <text class="section-label">问题状态</text>
+      <view class="filter-buttons">
+        <text 
+          class="filter-btn {{currentFilter === 'all' ? 'active' : ''}}" 
+          data-filter="all"
+          bindtap="changeFilter"
+        >全部</text>
+        <text 
+          class="filter-btn {{currentFilter === 'unanswered' ? 'active' : ''}}" 
+          data-filter="unanswered"
+          bindtap="changeFilter"
+        >待解答</text>
+        <text 
+          class="filter-btn {{currentFilter === 'answered' ? 'active' : ''}}" 
+          data-filter="answered"
+          bindtap="changeFilter"
+        >已解答</text>
+      </view>
+    </view>
+    
+    <view class="filter-section">
+      <text class="section-label">学习小组</text>
+      <scroll-view class="group-scroll" scroll-x>
+        <view class="group-buttons">
+          <text 
+            class="group-btn {{currentGroup === 'all' ? 'active' : ''}}" 
+            data-id="all"
+            bindtap="changeGroupFilter"
+          >全部</text>
+          <text 
+            class="group-btn {{currentGroup === 'default' ? 'active' : ''}}" 
+            data-id="default"
+            bindtap="changeGroupFilter"
+          >默认</text>
+          <text 
+            wx:for="{{studyGroups}}" 
+            wx:key="id"
+            class="group-btn {{currentGroup === item.id ? 'active' : ''}}" 
+            data-id="{{item.id}}"
+            bindtap="changeGroupFilter"
+            wx:if="{{item.id !== 'all' && item.id !== 'default'}}"
+          >{{item.name}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 用户加入小组提示 -->
+  <view class="tip-card" wx:if="{{userJoinedGroups.length === 0}}">
+    <view class="tip-icon">💡</view>
+    <view class="tip-content">
+      <text class="tip-title">还没有加入学习小组？</text>
+      <text class="tip-desc">加入学习小组可以参与更多讨论，获得更好的学习体验</text>
+    </view>
+  </view>
+
+  <!-- 问题列表 -->
+  <view class="questions-list">
+    <view wx:if="{{loading}}" class="loading-state">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+    
+    <view wx:for="{{questions}}" wx:key="id" class="question-card">
+      <view class="question-header">
+        <view class="question-meta">
+          <text class="question-group">{{item.group}}</text>
+          <text class="question-time">{{item.time}}</text>
+        </view>
+        <view class="question-status {{item.answered ? 'answered' : 'unanswered'}}">
+          {{item.answered ? '已解答' : '待解答'}}
+        </view>
+      </view>
+      
+      <view class="question-content" bindtap="goToQuestionDetail" data-id="{{item.id}}">
+        {{item.content}}
+      </view>
+      
+      <view class="question-footer">
+        <view class="question-stats">
+          <view class="stat-item">
+            <text class="stat-icon">👤</text>
+            <text class="stat-text">{{item.author}}</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-icon">💬</text>
+            <text class="stat-text">{{item.answerCount}}</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-icon">❤️</text>
+            <text class="stat-text">{{item.likeCount}}</text>
+          </view>
+        </view>
+        <view class="question-actions">
+          <text class="action-btn like-btn" bindtap="likeQuestion" data-id="{{item.id}}">
+            <text class="btn-icon">👍</text>
+            <text class="btn-text">点赞</text>
+          </text>
+        </view>
+      </view>
+    </view>
+    
+    <view wx:if="{{!loading && questions.length === 0 && userJoinedGroups.length > 0}}" class="empty-state">
+      <view class="empty-icon">❓</view>
+      <text class="empty-title">还没有问题</text>
+      <text class="empty-desc">快来发布第一个问题，开启学习讨论吧！</text>
+    </view>
+    
+    <view wx:if="{{!loading && questions.length === 0 && userJoinedGroups.length === 0}}" class="empty-state">
+      <view class="empty-icon">👥</view>
+      <text class="empty-title">请先加入学习小组</text>
+      <text class="empty-desc">加入学习小组后即可查看和发布问题</text>
+    </view>
+  </view>
+</view>

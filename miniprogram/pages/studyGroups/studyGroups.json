@@ -1,0 +1,7 @@
+{
+    "usingComponents": {},
+    "navigationBarTitleText": "学习小组",
+    "enablePullDownRefresh": false,
+    "navigationBarBackgroundColor": "#667eea",
+    "navigationBarTextStyle": "white"
+  }

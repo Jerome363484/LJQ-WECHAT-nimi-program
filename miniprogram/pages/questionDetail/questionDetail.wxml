@@ -1,0 +1,90 @@
+<!--pages/questionDetail/questionDetail.wxml-->
+<view class="container">
+  <!-- 问题详情 -->
+  <view class="question-card">
+    <view class="question-header">
+      <text class="question-title">{{questionDetail.content}}</text>
+    </view>
+    <view class="question-meta">
+      <text class="author">提问者：{{questionDetail.author}}</text>
+      <text class="time">{{questionDetail.time}}</text>
+      <text class="group-tag">{{questionDetail.group}}</text>
+    </view>
+    <view class="question-stats">
+      <view class="stat">
+        <text class="stat-number">{{questionDetail.answerCount}}</text>
+        <text class="stat-label">回答</text>
+      </view>
+      <view class="stat">
+        <text class="stat-number">{{questionDetail.likeCount}}</text>
+        <text class="stat-label">点赞</text>
+      </view>
+    </view>
+    
+    <!-- 新增：回答问题按钮 -->
+    <view class="answer-btn-container" wx:if="{{!showInput}}">
+      <button class="answer-btn" bindtap="showAnswerInput">回答问题</button>
+    </view>
+  </view>
+
+  <!-- 回答列表 -->
+  <view class="answers-section">
+    <view class="section-header">
+      <text class="section-title">所有回答 ({{answers.length}})</text>
+    </view>
+    
+    <view class="answers-list">
+      <view class="answer-item" wx:for="{{answers}}" wx:key="id">
+        <view class="answer-header">
+          <view class="avatar">{{item.author.substring(0,1)}}</view>
+          <view class="user-info">
+            <text class="username">{{item.author}}</text>
+            <text class="user-title">{{item.title}}</text>
+          </view>
+          <text class="answer-time">{{item.time}}</text>
+        </view>
+        <view class="answer-content">
+          <text class="answer-text">{{item.content}}</text>
+        </view>
+        <view class="answer-actions">
+          <view class="action-btn" bindtap="likeAnswer" data-id="{{item.id}}">
+            <text class="icon">👍</text>
+            <text class="action-text">有用 ({{item.likes}})</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空回答状态 -->
+    <view class="empty-answers" wx:if="{{answers.length === 0}}">
+      <text class="empty-text">暂无回答</text>
+      <text class="empty-subtext">成为第一个回答的人吧！</text>
+    </view>
+  </view>
+
+  <!-- 回答输入框 - 条件显示 -->
+  <view class="answer-input-section" wx:if="{{showInput}}">
+    <view class="input-header">
+      <text class="input-title">我的回答</text>
+      <text class="close-btn" bindtap="hideAnswerInput">✕</text>
+    </view>
+    <textarea 
+      class="answer-input" 
+      placeholder="写下你的专业知识或经验来帮助同学..." 
+      bindinput="onAnswerInput"
+      value="{{newAnswer}}"
+      maxlength="1000"
+      show-confirm-bar="{{false}}"
+      focus="{{showInput}}"
+    ></textarea>
+    <view class="input-actions">
+      <text class="word-count">{{1000 - newAnswer.length}}/1000</text>
+      <view class="btn-group">
+        <button class="cancel-btn" bindtap="hideAnswerInput">取消</button>
+        <button class="submit-answer-btn" bindtap="submitAnswer" disabled="{{!newAnswer||newAnswer.trim().length===0}}">
+          提交回答
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

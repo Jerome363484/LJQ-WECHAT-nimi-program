@@ -1,0 +1,40 @@
+{
+    "pages": [
+      "pages/studyGroups/studyGroups",
+      "pages/questions/questions",
+      "pages/profile/profile",
+      "pages/questionDetail/questionDetail",
+      "pages/pomodoro/pomodoro",
+      "pages/memoryCurve/memoryCurve"
+    ],
+    "window": {
+      "navigationBarTitleText": "联机学习",
+      "navigationBarBackgroundColor": "#4CAF50",
+      "navigationBarTextStyle": "white"
+    },
+    "tabBar": {
+      "color": "#666666",
+      "selectedColor": "#4CAF50",
+      "backgroundColor": "#ffffff",
+      "list": [
+        {
+          "pagePath": "pages/studyGroups/studyGroups",
+          "text": "学习小组",
+          "iconPath": "images/icons/goods-active.png",
+          "selectedIconPath": "images/icons/goods-active.png"
+        },
+        {
+          "pagePath": "pages/questions/questions",
+          "text": "问答",
+          "iconPath": "images/icons/goods-active.png",
+          "selectedIconPath": "images/icons/goods-active.png"
+        },
+        {
+          "pagePath": "pages/profile/profile",
+          "text": "我的",
+          "iconPath": "images/icons/goods-active.png",
+          "selectedIconPath": "images/icons/goods-active.png"
+        }
+      ]
+    }
+  }

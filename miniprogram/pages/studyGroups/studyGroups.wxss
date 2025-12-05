@@ -1,0 +1,316 @@
+/* pages/studyGroups/studyGroups.wxss */
+.container {
+    padding: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+  }
+  
+  /* 顶部横幅 */
+  .banner {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
+    padding: 50rpx 40rpx;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 0 0 40rpx 40rpx;
+    box-shadow: 0 8rpx 40rpx rgba(0,0,0,0.15);
+    margin-bottom: 30rpx;
+  }
+  
+  .banner-content {
+    flex: 1;
+  }
+  
+  .banner-title {
+    display: block;
+    font-size: 44rpx;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 12rpx;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .banner-desc {
+    display: block;
+    font-size: 28rpx;
+    color: #666;
+    line-height: 1.4;
+  }
+  
+  .banner-decoration {
+    font-size: 56rpx;
+    opacity: 0.8;
+  }
+  
+  /* 加载状态 */
+  .loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 120rpx 40rpx;
+    background: rgba(255,255,255,0.9);
+    margin: 0 40rpx;
+    border-radius: 24rpx;
+    box-shadow: 0 8rpx 40rpx rgba(0,0,0,0.1);
+    backdrop-filter: blur(10rpx);
+  }
+  
+  .loading-spinner {
+    width: 80rpx;
+    height: 80rpx;
+    border: 6rpx solid #f3f3f3;
+    border-top: 6rpx solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 30rpx;
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  .loading-text {
+    font-size: 30rpx;
+    color: #666;
+    font-weight: 500;
+  }
+  
+  /* 小组列表 */
+  .groups-list {
+    padding: 0 30rpx 60rpx;
+    display: flex;
+    flex-direction: column;
+    gap: 30rpx;
+  }
+  
+  /* 空状态 */
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 100rpx 40rpx;
+    background: rgba(255,255,255,0.9);
+    border-radius: 24rpx;
+    box-shadow: 0 8rpx 40rpx rgba(0,0,0,0.1);
+    text-align: center;
+    backdrop-filter: blur(10rpx);
+    margin: 0 30rpx;
+  }
+  
+  .empty-icon {
+    font-size: 100rpx;
+    margin-bottom: 30rpx;
+    opacity: 0.6;
+  }
+  
+  .empty-title {
+    display: block;
+    font-size: 36rpx;
+    color: #1a1a1a;
+    font-weight: 600;
+    margin-bottom: 16rpx;
+  }
+  
+  .empty-desc {
+    display: block;
+    font-size: 28rpx;
+    color: #666;
+    line-height: 1.4;
+  }
+  
+  /* 小组卡片 */
+  .group-card {
+    position: relative;
+    background: white;
+    border-radius: 24rpx;
+    overflow: hidden;
+    box-shadow: 0 12rpx 50rpx rgba(0,0,0,0.15);
+    transition: all 0.4s ease;
+    border: 2rpx solid transparent;
+  }
+  
+  .group-card.joined {
+    border-color: #28a745;
+    box-shadow: 0 12rpx 50rpx rgba(40,167,69,0.2);
+  }
+  
+  .group-card:active {
+    transform: translateY(-4rpx) scale(0.98);
+    box-shadow: 0 20rpx 60rpx rgba(0,0,0,0.25);
+  }
+  
+  .card-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 120rpx;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    opacity: 0.05;
+  }
+  
+  .card-content {
+    position: relative;
+    padding: 40rpx;
+  }
+  
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 24rpx;
+    margin-bottom: 30rpx;
+  }
+  
+  .group-avatar {
+    width: 100rpx;
+    height: 100rpx;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 20rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 8rpx 25rpx rgba(102,126,234,0.3);
+  }
+  
+  .avatar-icon {
+    font-size: 44rpx;
+    color: white;
+  }
+  
+  .group-info {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .group-name {
+    display: block;
+    font-size: 36rpx;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 12rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .group-desc {
+    display: block;
+    font-size: 28rpx;
+    color: #666;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .member-count {
+    display: flex;
+    align-items: center;
+    gap: 8rpx;
+    background: rgba(102,126,234,0.1);
+    padding: 12rpx 16rpx;
+    border-radius: 12rpx;
+    flex-shrink: 0;
+  }
+  
+  .count-icon {
+    font-size: 24rpx;
+    opacity: 0.8;
+  }
+  
+  .count-number {
+    font-size: 26rpx;
+    color: #667eea;
+    font-weight: 600;
+  }
+  
+  .card-actions {
+    display: flex;
+  }
+  
+  .action-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12rpx;
+    padding: 24rpx;
+    border: none;
+    border-radius: 16rpx;
+    font-size: 28rpx;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .action-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+  }
+  
+  .action-btn:active::before {
+    left: 100%;
+  }
+  
+  .action-btn.join {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    box-shadow: 0 6rpx 20rpx rgba(40,167,69,0.4);
+  }
+  
+  .action-btn.quit {
+    background: linear-gradient(135deg, #6c757d, #5a6268);
+    color: white;
+    box-shadow: 0 6rpx 20rpx rgba(108,117,125,0.4);
+  }
+  
+  .action-btn:active {
+    transform: scale(0.95);
+  }
+  
+  .btn-icon {
+    font-size: 28rpx;
+    font-weight: bold;
+  }
+  
+  .btn-text {
+    font-weight: 600;
+  }
+  
+  /* 响应式适配 */
+  @media (max-width: 375px) {
+    .banner {
+      padding: 40rpx 30rpx;
+    }
+    
+    .groups-list {
+      padding-left: 20rpx;
+      padding-right: 20rpx;
+    }
+    
+    .card-content {
+      padding: 30rpx;
+    }
+    
+    .group-avatar {
+      width: 80rpx;
+      height: 80rpx;
+    }
+    
+    .avatar-icon {
+      font-size: 36rpx;
+    }
+  }

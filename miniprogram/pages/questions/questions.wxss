@@ -1,0 +1,431 @@
+/* pages/questions/questions.wxss */
+.container {
+    padding: 20rpx;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+  }
+  
+  /* 发布问题卡片 */
+  .post-card {
+    background: white;
+    border-radius: 20rpx;
+    padding: 30rpx;
+    margin-bottom: 24rpx;
+    box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.1);
+  }
+  
+  .card-header {
+    margin-bottom: 24rpx;
+  }
+  
+  .card-title {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+  
+  .input-group {
+    display: flex;
+    align-items: center;
+    padding: 20rpx 24rpx;
+    background: #f8f9fa;
+    border-radius: 16rpx;
+    margin-bottom: 24rpx;
+    border: 2rpx solid #e9ecef;
+    transition: all 0.3s ease;
+  }
+  
+  .input-group:active {
+    border-color: #007bff;
+    background: #f1f8ff;
+  }
+  
+  .group-label {
+    font-size: 28rpx;
+    color: #6c757d;
+    margin-right: 20rpx;
+    font-weight: 500;
+  }
+  
+  .group-picker {
+    flex: 1;
+  }
+  
+  .picker-display {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10rpx;
+  }
+  
+  .selected-group {
+    font-size: 30rpx;
+    color: #495057;
+    font-weight: 500;
+  }
+  
+  .arrow-icon {
+    color: #6c757d;
+    font-size: 24rpx;
+    transition: transform 0.3s ease;
+  }
+  
+  .input-area {
+    display: flex;
+    flex-direction: column;
+    gap: 20rpx;
+  }
+  
+  .question-input {
+    width: 100%;
+    min-height: 160rpx;
+    padding: 24rpx;
+    border: 2rpx solid #e9ecef;
+    border-radius: 16rpx;
+    font-size: 28rpx;
+    background: #f8f9fa;
+    box-sizing: border-box;
+    line-height: 1.6;
+    transition: all 0.3s ease;
+  }
+  
+  .question-input:focus {
+    border-color: #007bff;
+    background: white;
+    box-shadow: 0 0 0 4rpx rgba(0,123,255,0.1);
+  }
+  
+  .input-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .char-count {
+    font-size: 24rpx;
+    color: #adb5bd;
+  }
+  
+  .post-btn {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    border-radius: 12rpx;
+    padding: 20rpx 40rpx;
+    font-size: 28rpx;
+    font-weight: 500;
+    box-shadow: 0 4rpx 16rpx rgba(0,123,255,0.3);
+    transition: all 0.3s ease;
+  }
+  
+  .post-btn:active {
+    transform: translateY(2rpx);
+    box-shadow: 0 2rpx 8rpx rgba(0,123,255,0.3);
+  }
+  
+  /* 筛选卡片 */
+  .filter-card {
+    background: white;
+    border-radius: 20rpx;
+    padding: 30rpx;
+    margin-bottom: 24rpx;
+    box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.1);
+  }
+  
+  .filter-section {
+    margin-bottom: 30rpx;
+  }
+  
+  .filter-section:last-child {
+    margin-bottom: 0;
+  }
+  
+  .section-label {
+    display: block;
+    font-size: 26rpx;
+    color: #6c757d;
+    margin-bottom: 20rpx;
+    font-weight: 500;
+  }
+  
+  .filter-buttons {
+    display: flex;
+    gap: 16rpx;
+  }
+  
+  .filter-btn {
+    padding: 16rpx 32rpx;
+    border-radius: 20rpx;
+    font-size: 26rpx;
+    color: #6c757d;
+    background: #f8f9fa;
+    border: 2rpx solid #e9ecef;
+    transition: all 0.3s ease;
+  }
+  
+  .filter-btn.active {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    border-color: #28a745;
+    box-shadow: 0 4rpx 16rpx rgba(40,167,69,0.3);
+  }
+  
+  .group-scroll {
+    white-space: nowrap;
+  }
+  
+  .group-buttons {
+    display: inline-flex;
+    gap: 16rpx;
+  }
+  
+  .group-btn {
+    padding: 14rpx 28rpx;
+    border-radius: 20rpx;
+    font-size: 24rpx;
+    color: #6c757d;
+    background: #f8f9fa;
+    border: 2rpx solid #e9ecef;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+  }
+  
+  .group-btn.active {
+    background: linear-gradient(135deg, #6f42c1, #e83e8c);
+    color: white;
+    border-color: #6f42c1;
+    box-shadow: 0 4rpx 16rpx rgba(111,66,193,0.3);
+  }
+  
+  /* 提示卡片 */
+  .tip-card {
+    background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+    border-radius: 20rpx;
+    padding: 30rpx;
+    margin-bottom: 24rpx;
+    display: flex;
+    align-items: flex-start;
+    gap: 20rpx;
+    border: 1rpx solid #ffeaa7;
+  }
+  
+  .tip-icon {
+    font-size: 36rpx;
+  }
+  
+  .tip-content {
+    flex: 1;
+  }
+  
+  .tip-title {
+    display: block;
+    font-size: 28rpx;
+    color: #856404;
+    font-weight: 600;
+    margin-bottom: 8rpx;
+  }
+  
+  .tip-desc {
+    display: block;
+    font-size: 24rpx;
+    color: #856404;
+    line-height: 1.4;
+  }
+  
+  /* 问题列表 */
+  .questions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20rpx;
+  }
+  
+  .loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 80rpx 30rpx;
+    background: white;
+    border-radius: 20rpx;
+    box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.1);
+  }
+  
+  .loading-spinner {
+    width: 60rpx;
+    height: 60rpx;
+    border: 4rpx solid #f3f3f3;
+    border-top: 4rpx solid #007bff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20rpx;
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  .loading-text {
+    font-size: 28rpx;
+    color: #6c757d;
+  }
+  
+  /* 问题卡片 */
+  .question-card {
+    background: white;
+    border-radius: 20rpx;
+    padding: 30rpx;
+    box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+  }
+  
+  .question-card:active {
+    transform: translateY(-2rpx);
+    box-shadow: 0 12rpx 40rpx rgba(0,0,0,0.15);
+  }
+  
+  .question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20rpx;
+  }
+  
+  .question-meta {
+    flex: 1;
+  }
+  
+  .question-group {
+    display: block;
+    font-size: 24rpx;
+    color: #007bff;
+    background: #e3f2fd;
+    padding: 8rpx 16rpx;
+    border-radius: 8rpx;
+    margin-bottom: 8rpx;
+    font-weight: 500;
+  }
+  
+  .question-time {
+    font-size: 22rpx;
+    color: #adb5bd;
+  }
+  
+  .question-status {
+    padding: 8rpx 16rpx;
+    border-radius: 8rpx;
+    font-size: 20rpx;
+    font-weight: 500;
+  }
+  
+  .question-status.answered {
+    background: #d4edda;
+    color: #155724;
+  }
+  
+  .question-status.unanswered {
+    background: #fff3cd;
+    color: #856404;
+  }
+  
+  .question-content {
+    font-size: 30rpx;
+    line-height: 1.6;
+    color: #1a1a1a;
+    margin-bottom: 24rpx;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .question-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .question-stats {
+    display: flex;
+    gap: 24rpx;
+  }
+  
+  .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 8rpx;
+  }
+  
+  .stat-icon {
+    font-size: 22rpx;
+  }
+  
+  .stat-text {
+    font-size: 22rpx;
+    color: #6c757d;
+  }
+  
+  .question-actions {
+    display: flex;
+    gap: 16rpx;
+  }
+  
+  .action-btn {
+    display: flex;
+    align-items: center;
+    gap: 8rpx;
+    padding: 12rpx 20rpx;
+    border-radius: 8rpx;
+    font-size: 24rpx;
+    transition: all 0.3s ease;
+  }
+  
+  .like-btn {
+    background: #fff5f5;
+    color: #e53e3e;
+    border: 1rpx solid #fed7d7;
+  }
+  
+  .like-btn:active {
+    background: #fed7d7;
+    transform: scale(0.95);
+  }
+  
+  .btn-icon {
+    font-size: 22rpx;
+  }
+  
+  .btn-text {
+    font-weight: 500;
+  }
+  
+  /* 空状态 */
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 100rpx 30rpx;
+    background: white;
+    border-radius: 20rpx;
+    box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  
+  .empty-icon {
+    font-size: 80rpx;
+    margin-bottom: 24rpx;
+  }
+  
+  .empty-title {
+    display: block;
+    font-size: 32rpx;
+    color: #1a1a1a;
+    font-weight: 600;
+    margin-bottom: 12rpx;
+  }
+  
+  .empty-desc {
+    display: block;
+    font-size: 26rpx;
+    color: #6c757d;
+    line-height: 1.4;
+  }

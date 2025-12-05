@@ -1,0 +1,346 @@
+/* pages/questionDetail/questionDetail.wxss */
+.container {
+    padding: 20rpx;
+    background-color: #f5f5f5;
+    min-height: 100vh;
+    padding-bottom: 200rpx;
+  }
+  
+  /* 问题卡片 */
+  .question-card {
+    background: white;
+    border-radius: 16rpx;
+    padding: 32rpx;
+    margin-bottom: 24rpx;
+    box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+    border-left: 8rpx solid #4CAF50;
+  }
+  
+  .question-header {
+    margin-bottom: 20rpx;
+  }
+  
+  .question-title {
+    font-size: 34rpx;
+    font-weight: bold;
+    color: #333;
+    line-height: 1.5;
+  }
+  
+  .question-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20rpx;
+    margin-bottom: 20rpx;
+    font-size: 24rpx;
+    color: #666;
+  }
+  
+  .author {
+    color: #4CAF50;
+    font-weight: 500;
+  }
+  
+  .group-tag {
+    background: #e8f5e8;
+    color: #4CAF50;
+    padding: 6rpx 16rpx;
+    border-radius: 8rpx;
+    font-size: 22rpx;
+  }
+  
+  .question-stats {
+    display: flex;
+    gap: 30rpx;
+  }
+  
+  .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .stat-number {
+    font-size: 28rpx;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .stat-label {
+    font-size: 22rpx;
+    color: #999;
+  }
+  
+  /* 回答区域 */
+  .answers-section {
+    background: white;
+    border-radius: 16rpx;
+    padding: 32rpx;
+    margin-bottom: 24rpx;
+    box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+  }
+  
+  .section-header {
+    margin-bottom: 30rpx;
+    padding-bottom: 20rpx;
+    border-bottom: 2rpx solid #f0f0f0;
+  }
+  
+  .section-title {
+    font-size: 30rpx;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  /* 回答项 */
+  .answers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 32rpx;
+  }
+  
+  .answer-item {
+    padding: 24rpx;
+    border-radius: 12rpx;
+    background: #fafafa;
+    border-left: 4rpx solid #2196F3;
+  }
+  
+  .answer-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20rpx;
+  }
+  
+  .avatar {
+    width: 64rpx;
+    height: 64rpx;
+    border-radius: 50%;
+    background: #4CAF50;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24rpx;
+    font-weight: bold;
+    margin-right: 16rpx;
+  }
+  
+  .user-info {
+    flex: 1;
+  }
+  
+  .username {
+    display: block;
+    font-size: 26rpx;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 4rpx;
+  }
+  
+  .user-title {
+    display: block;
+    font-size: 22rpx;
+    color: #999;
+  }
+  
+  .answer-time {
+    font-size: 22rpx;
+    color: #999;
+  }
+  
+  .answer-content {
+    margin-bottom: 20rpx;
+  }
+  
+  .answer-text {
+    font-size: 28rpx;
+    color: #333;
+    line-height: 1.6;
+  }
+  
+  .answer-actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  .action-btn {
+    display: flex;
+    align-items: center;
+    gap: 8rpx;
+    padding: 12rpx 20rpx;
+    background: #f8f8f8;
+    border-radius: 20rpx;
+    transition: all 0.3s;
+  }
+  
+  .action-btn:active {
+    background: #e0e0e0;
+  }
+  
+  .icon {
+    font-size: 24rpx;
+  }
+  
+  .action-text {
+    font-size: 24rpx;
+    color: #666;
+  }
+  
+  /* 空状态 */
+  .empty-answers {
+    text-align: center;
+    padding: 60rpx 0;
+  }
+  
+  .empty-text {
+    display: block;
+    font-size: 28rpx;
+    color: #999;
+    margin-bottom: 12rpx;
+  }
+  
+  .empty-subtext {
+    display: block;
+    font-size: 24rpx;
+    color: #ccc;
+  }
+  
+  /* 回答输入区域 */
+  .answer-input-section {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 20rpx;
+    border-top: 2rpx solid #f0f0f0;
+    box-shadow: 0 -4rpx 16rpx rgba(0,0,0,0.1);
+  }
+  
+  .input-header {
+    margin-bottom: 16rpx;
+  }
+  
+  .input-title {
+    font-size: 28rpx;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .answer-input {
+    width: 100%;
+    height: 200rpx;
+    background: #f8f8f8;
+    border-radius: 12rpx;
+    padding: 24rpx;
+    font-size: 28rpx;
+    margin-bottom: 20rpx;
+    box-sizing: border-box;
+    border: 2rpx solid #e0e0e0;
+  }
+  
+  .answer-input:focus {
+    border-color: #2196F3;
+  }
+  
+  .input-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .word-count {
+    font-size: 24rpx;
+    color: #999;
+  }
+  
+  .submit-answer-btn {
+    background: #2196F3;
+    color: white;
+    border: none;
+    border-radius: 12rpx;
+    padding: 16rpx 32rpx;
+    font-size: 26rpx;
+    transition: all 0.3s;
+  }
+  
+  .submit-answer-btn[disabled] {
+    background: #cccccc;
+    color: #999;
+  }
+
+  /* 新增：回答问题按钮容器 */
+.answer-btn-container {
+    margin-top: 30rpx;
+    padding-top: 20rpx;
+    border-top: 2rpx solid #f0f0f0;
+  }
+  
+  .answer-btn {
+    background: #4CAF50;
+    color: white;
+    width: 100%;
+    border: none;
+    border-radius: 12rpx;
+    padding: 20rpx;
+    font-size: 28rpx;
+  }
+  
+  .answer-btn:active {
+    background: #45a049;
+  }
+  
+  /* 修改：输入框区域不再固定定位 */
+  .answer-input-section {
+    background: white;
+    border-radius: 16rpx;
+    padding: 32rpx;
+    margin-top: 24rpx;
+    box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+  }
+  
+  .input-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16rpx;
+  }
+  
+  .close-btn {
+    font-size: 32rpx;
+    color: #999;
+    padding: 8rpx 16rpx;
+  }
+  
+  .close-btn:active {
+    background: #f0f0f0;
+    border-radius: 50%;
+  }
+  
+  /* 新增：按钮组样式 */
+  .btn-group {
+    display: flex;
+    gap: 20rpx;
+  }
+  
+  .cancel-btn {
+    background: #f8f8f8;
+    color: #666;
+    border: 2rpx solid #e0e0e0;
+    border-radius: 12rpx;
+    padding: 16rpx 32rpx;
+    font-size: 26rpx;
+  }
+  
+  .cancel-btn:active {
+    background: #e0e0e0;
+  }
+  
+  /* 修改容器底部间距 */
+  .container {
+    padding: 20rpx;
+    background-color: #f5f5f5;
+    min-height: 100vh;
+    padding-bottom: 40rpx; /* 减少底部间距 */
+  }
